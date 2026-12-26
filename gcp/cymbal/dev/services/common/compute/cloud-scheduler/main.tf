@@ -5,6 +5,7 @@ resource "google_cloud_scheduler_job" "job" {
   description = each.value.description
   schedule    = each.value.schedule
   time_zone   = "America/Santiago"
+  region      = "southamerica-east1"
 
   http_target {
     uri         = "https://movil-app-backendo-dev-ey2qb5zbbq-tl.a.run.app/v2/execute"
@@ -44,13 +45,14 @@ resource "google_cloud_scheduler_job" "marker_variation" {
 
   schedule  = "25 8,13 * * 1-5"
   time_zone = "America/Santiago" # Ajusta según tu zona horaria
+  region    = "southamerica-east1"
 
   http_target {
     uri         = "https://southamerica-west1-gcp-course-2024.cloudfunctions.net/marker-variation"
     http_method = "POST"
     body = base64encode(jsonencode({
       project_id = "gcp-course-2024"
-      region     = "us-central1"
+      region     = "southamerica-west1"
     }))
     headers = {
       "Content-Type" = "application/json"

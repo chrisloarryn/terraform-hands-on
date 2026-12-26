@@ -35,7 +35,7 @@ variable "users" {
   }))
 
   default = {
-    "-cris"        = { rut = "189795696", password = "5862" }   # sin sufijo
+    ""        = { rut = "189795696", password = "5862" } # Chris: jobs sin sufijo (p. ej. daily-task-morning)
     "-jomo"   = { rut = "137256762", password = "5586" }
     "-frapac" = { rut = "138406253", password = "2435" }
   }

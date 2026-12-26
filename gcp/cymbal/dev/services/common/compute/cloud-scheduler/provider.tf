@@ -1,9 +1,8 @@
 
 provider "google" {
-  credentials = file("../../../../../../keys/service-account.json")
-  project     = var.project_id
-  region      = "us-central1"
-  zone        = var.region
+  project = var.project_id
+  region  = "southamerica-east1"
+  zone    = var.zone
 }
 
 terraform {
