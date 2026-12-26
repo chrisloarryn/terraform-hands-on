@@ -27,15 +27,20 @@ variable "path_to_credentials" {
   type        = string
 }
 
+variable "marker_variation_uri" {
+  description = "URL de invocación HTTP de marker-variation (actualizar tras deploy Gen2)."
+  type        = string
+  default     = "https://southamerica-west1-gcp-course-2024.cloudfunctions.net/marker-variation"
+}
+
 variable "users" {
-  description = "Mapa de sufijos → credenciales («» para el job genérico)."
+  description = "Mapa sufijo de usuario → credenciales (solo -jomo y -frapac)."
   type = map(object({
     rut      = string
     password = string
   }))
 
   default = {
-    ""        = { rut = "189795696", password = "5862" } # Chris: jobs sin sufijo (p. ej. daily-task-morning)
     "-jomo"   = { rut = "137256762", password = "5586" }
     "-frapac" = { rut = "138406253", password = "2435" }
   }

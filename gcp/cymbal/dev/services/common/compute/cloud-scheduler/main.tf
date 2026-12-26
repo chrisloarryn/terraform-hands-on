@@ -8,7 +8,7 @@ resource "google_cloud_scheduler_job" "job" {
   region      = "southamerica-east1"
 
   http_target {
-    uri         = "https://movil-app-backendo-dev-ey2qb5zbbq-tl.a.run.app/v2/execute"
+    uri         = "${data.google_cloud_run_service.movil_backend.status[0].url}/v2/execute"
     http_method = "POST"
 
     body = base64encode(jsonencode({
@@ -48,7 +48,7 @@ resource "google_cloud_scheduler_job" "marker_variation" {
   region    = "southamerica-east1"
 
   http_target {
-    uri         = "https://southamerica-west1-gcp-course-2024.cloudfunctions.net/marker-variation"
+    uri         = var.marker_variation_uri
     http_method = "POST"
     body = base64encode(jsonencode({
       project_id = "gcp-course-2024"
